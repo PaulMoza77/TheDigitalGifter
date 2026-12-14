@@ -9,7 +9,13 @@ const pages=[
 ['/celebrate/last-minute-gift','Last-minute digital birthday gift','A meaningful surprise, even at the last minute.','Make a free personalized birthday reveal in your browser and send it as a link. No shipping and no payment required for the demo.','For anyone looking for an instant online surprise.']
 ];
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const root=readFileSync('public/preview/celebrate.html','utf8');
+const root=readFileSync('public/preview/celebrate.html','utf8')
+ .replace(/<section class="faq">[\s\S]*?<\/section>/,'')
+ .replace(/by\('shareDemo'\)\.onclick=async\(\)=>[\s\S]*?;render\(\)\}\)\(\);/,'render()})();')
+ .replace(/\/images\/occasions\/([a-z-]+)\.png/g,'/celebrate/media/$1.webp')
+ .replace('Invite the people who matter. Collect secret messages, photos and videos without asking guests to install anything.','Planned group experience: invite loved ones to contribute photos and messages.')
+ .replace('Open a personal adventure with virtual candles, shared memories, a quiz and the messages waiting inside.','Try the four-chapter reveal; premium quizzes and personal memories are planned.')
+ .replace('Bring the celebration home with a downloadable movie and a private digital keepsake.','Planned premium experience: a downloadable film and keepsake.');
 const tailored={
  '/celebrate/long-distance-birthday':['A surprise from across the world','Add their first name, choose a style and share the reveal by WhatsApp, iMessage or email. Send it at the moment their birthday begins. No shipping or app installation.'],
  '/celebrate/group-birthday':['Start with a shared moment','Try the reveal together as a family. Our planned group tools will let an organizer collect messages and clips from guests through one link, then export a keepsake movie. The free demo does not accept uploads.'],
@@ -27,7 +33,7 @@ const commonFAQ=[
 ];
 const links=pages.map(([p,t])=>'<a href="'+p+'">'+esc(t)+'</a>').join(' · ');
 const faq=commonFAQ.map(([q,a])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p></details>').join('');
-const shared='<section class="tile" id="shareDemo"><h3>Send a little happiness.</h3><p>Create a shareable demo link containing only the first name, occasion and style. Anyone with the link can view it; it is not password protected.</p><div class="actions"><button id="copyLink">Copy demo link</button><button class="secondary" id="nativeShare">Share demo</button></div><p id="shareStatus" role="status" class="note"></p></section>';
+const shared='<section class="tile" id="personalSharePanel"><h3>Send a little happiness.</h3><p>Create a shareable demo link containing only the first name, occasion and style. Anyone with the link can view it; it is not password protected.</p><div class="actions"><button id="copyLink">Copy demo link</button><button class="secondary" id="nativeShare">Share demo</button></div><p id="shareStatus" role="status" class="note"></p></section>';
 const consent='<footer><button class="secondary" id="cookieSettings">Cookie settings</button><div id="consentPanel" hidden><p>Allow optional analytics to help improve this product? No recipient names or share contents are sent. This choice applies to Celebrate.</p><button id="allowAnalytics">Allow analytics</button> <button class="secondary" id="denyAnalytics">Decline</button></div></footer>';
 for(const [path,title,h1,desc,audience] of pages){
 let html=root.replace('<meta name="robots" content="noindex,nofollow"><title>Celebrate — The Digital Gifter | Concept preview</title>', '<meta name="robots" content="index,follow"><meta name="description" content="'+esc(desc)+'"><link rel="canonical" href="'+base+path+'"><meta property="og:type" content="website"><meta property="og:title" content="'+esc(title)+' | The Digital Gifter"><meta property="og:description" content="'+esc(desc)+'"><meta property="og:url" content="'+base+path+'"><meta property="og:image" content="'+base+'/celebrate/cover.png"><meta name="twitter:card" content="summary_large_image"><title>'+esc(title)+' | The Digital Gifter</title><script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':'WebPage',name:title,description:desc,url:base+path,isPartOf:{'@type':'WebSite',name:'The Digital Gifter',url:base}})+'</script>');
