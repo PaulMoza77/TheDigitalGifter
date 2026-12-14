@@ -60,3 +60,5 @@ Disallow: /
 # not robots.txt Disallow — engines must crawl those URLs to see the directive.
 
 Sitemap: https://www.thedigitalgifter.com/sitemap.xml
+
+Sitemap: https://www.thedigitalgifter.com/celebrate/sitemap.xml

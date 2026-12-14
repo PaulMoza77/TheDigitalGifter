@@ -22,6 +22,17 @@ const HomePage: React.FC = () => {
     <main className="tdg-home-page min-h-screen overflow-x-hidden">
       <HeroSection />
 
+      <section className={landingSectionClass} aria-label="Birthday and anniversary surprises">
+        <div className="mx-auto grid max-w-7xl items-center gap-6 md:grid-cols-2">
+          <img src="/celebrate/cover.svg" alt="Make their day unforgettable with a digital surprise" className="w-full rounded-3xl" loading="lazy" width="1200" height="630" />
+          <div>
+            <p className={landingEyebrowClass}>Celebrate · Free interactive preview</p>
+            <h2 className={landingSectionHeadingClass}>Some gifts are remembered forever.</h2>
+            <p className={landingBodyClass}>Personalize a birthday or anniversary reveal and send a little happiness in one link.</p>
+            <a href="/celebrate" className={landingPrimaryCtaClass}>Try a free surprise <ArrowRight className="h-5 w-5" aria-hidden="true" /></a>
+          </div>
+        </div>
+      </section>
       <OccasionGrid />
 
       <HowItWorks />

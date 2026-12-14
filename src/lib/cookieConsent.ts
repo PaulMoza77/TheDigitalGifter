@@ -1,4 +1,5 @@
 export const COOKIE_CONSENT_KEY = "tdg.cookie-consent.v1";
+export const COOKIE_CONSENT_CHANGED_EVENT = "tdg-consent-updated";
 export const COOKIE_SETTINGS_EVENT = "tdg-cookie-settings";
 
 export type CookieConsentValue = "granted" | "denied";
