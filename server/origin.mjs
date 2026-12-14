@@ -251,7 +251,7 @@ async function handle(req, res) {
     const asset = safeJoin(distDir, url.pathname);
     if (asset && existsSync(asset) && statSync(asset).isFile()) {
       const extra = cacheHeadersFor(url.pathname);
-      if (isPrivateAccountPath(url.pathname)) {
+      if (isPrivateAccountPath(url.pathname) || url.pathname === "/celebrate/demo/index.html") {
         extra["X-Robots-Tag"] = "noindex, nofollow";
       }
       sendFile(res, asset, extra, req);
@@ -292,6 +292,15 @@ async function handle(req, res) {
         "<!doctype html><html><head><title>Not found</title><meta name=\"robots\" content=\"noindex,follow\" /></head><body><h1>Not found</h1><p><a href=\"/christmas\">Christmas at TheDigitalGifter</a></p></body></html>",
       );
       return;
+    }
+
+    // Celebrate demo is deliberately excluded from crawlers and referrers.
+    if (url.pathname === "/celebrate/demo" || url.pathname === "/celebrate/demo/index.html") {
+      const file = join(distDir, "celebrate/demo/index.html");
+      if (existsSync(file)) {
+        sendFile(res, file, {"X-Robots-Tag":"noindex, nofollow, noarchive","Referrer-Policy":"no-referrer","Cache-Control":"no-store"}, req);
+        return;
+      }
     }
 
     // Prefer prerendered Christmas SEO shells: /christmas/family → dist/christmas/family/index.html

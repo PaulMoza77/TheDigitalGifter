@@ -36,6 +36,18 @@
 - Do not describe Christmas Story, Memory Film add-ons, Planner checkout, or Memories waitlist products as purchasable unless checkout is enabled on the live site.
 - CHRISTMAS_LIVE_PRODUCTS on production currently includes christmas_santa_voice_call only.
 
+## Celebrate — free interactive preview
+- https://www.thedigitalgifter.com/celebrate
+- Personalized birthday and anniversary reveal demo with first name, occasion and style.
+- Demo share links are usable without an account. No checkout, photo/video uploads, or fund collection are active.
+- Planned premium experiences: Signature $39, Unforgettable $79, Legacy $129. Not purchasable yet.
+- Related pages:
+  - https://www.thedigitalgifter.com/celebrate/long-distance-birthday
+  - https://www.thedigitalgifter.com/celebrate/group-birthday
+  - https://www.thedigitalgifter.com/celebrate/birthday-website
+  - https://www.thedigitalgifter.com/celebrate/anniversary
+  - https://www.thedigitalgifter.com/celebrate/last-minute-gift
+
 ## Optional
 - Christmas hub: https://www.thedigitalgifter.com/christmas
 - Sitemap: https://www.thedigitalgifter.com/sitemap.xml

@@ -76,6 +76,12 @@ ${altXml}
 const NON_CHRISTMAS_STATIC_PATHS = [
   "/",
   "/templates",
+  "/celebrate",
+  "/celebrate/long-distance-birthday",
+  "/celebrate/group-birthday",
+  "/celebrate/birthday-website",
+  "/celebrate/anniversary",
+  "/celebrate/last-minute-gift",
   "/generator",
   "/categories/occasions",
   "/categories/personal",
